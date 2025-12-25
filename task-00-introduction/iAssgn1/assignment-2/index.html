@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dock-It-Up iAssignment - II</title>
+    <style>
+        /* Some idiot css, but you're persistent: flag{p3r51573n5e_n3v3r_f41l5!} */
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 900px;
+            margin: 50px auto;
+            padding: 20px;
+            background: linear-gradient(135deg, #2193b0 0%, #6dd5ed 100%);
+        }
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+        h1 {
+            color: #2193b0;
+            text-align: center;
+        }
+        .api-section {
+            margin-top: 30px;
+            padding: 20px;
+            background: #f5f5f5;
+            border-radius: 8px;
+        }
+        button {
+            background: #2193b0;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            font-size: 16px;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+        button:hover {
+            background: #1a7a8a;
+        }
+        #response {
+            margin-top: 20px;
+            padding: 15px;
+            background: #e8f5e9;
+            border-left: 4px solid #4caf50;
+            border-radius: 4px;
+            display: none;
+        }
+        .info {
+            background: #fff3cd;
+            padding: 15px;
+            border-left: 4px solid #ffc107;
+            border-radius: 4px;
+            margin-bottom: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Some Docker-Network Thing</h1>
+        
+        <div class="info">
+            <strong>Info:</strong> This static web server and API container are connected via Docker network "dummy-nigg"
+        </div>
+
+        <p> This ststic Nginx container serves (forwards & receives) the traffic to an API Server (hosted hashicorp/http-echo) that's on the same Docker network.</p>
+        
+        <div class="api-section">
+            <h2>Test the API Communication</h2>
+            <p>SMASH the button to get data from the container:</p>
+            <button onclick="fetchFromAPI()">Call API Container</button>
+            
+            <div id="response"></div>
+        </div>
+    </div>
+
+    <script>
+        async function fetchFromAPI() {
+            const responseDiv = document.getElementById('response');
+            responseDiv.style.display = 'block';
+            responseDiv.innerHTML = '<strong>Wait nigg- till I get somethin...</strong>';
+            
+            try {
+                // Using nginx proxy to reach the API container
+                const response = await fetch('/api');
+                const text = await response.text();
+                responseDiv.innerHTML = `
+                    <strong>✓ Smasshhh!</strong><br>
+                    <strong>API Response:</strong> ${text}<br>
+                    <strong>Gggs Status:</strong> ${response.status}
+                `;
+            } catch (error) {
+                responseDiv.innerHTML = `
+                    <strong>✗ Deeyumm:</strong> ${error.message}
+                `;
+                responseDiv.style.background = '#ffebee';
+                responseDiv.style.borderLeft = '4px solid #f44336';
+            }
+        }
+    </script>
+</body>
+</html>
